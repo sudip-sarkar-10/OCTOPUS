@@ -46,7 +46,7 @@ const Createpost = ({ currentUserId }) => {
     }
 
     try {
-      const res = await fetch('http://`${API_BASE_URL}/api/...`/api/posts/create', {
+      const res = await fetch(`${API_BASE_URL}/api/posts/create`, {
         method: 'POST',
         body: formData,
       });
