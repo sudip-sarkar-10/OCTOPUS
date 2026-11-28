@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import '../styles/home.css';
 import { API_BASE_URL } from "../config";
 
-const API_BASE = 'http://`${API_BASE_URL}/api/...`';
+const API_BASE = `${API_BASE_URL}`;
 
 const Home = ({ currentUserId }) => {
   const navigate = useNavigate();
