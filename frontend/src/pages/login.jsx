@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
+import { API_BASE_URL } from "../config";
 import "../styles/login.css";
 
 const Login = ({ setIsLoggedIn, setCurrentUserId }) => {
@@ -21,13 +22,17 @@ const Login = ({ setIsLoggedIn, setCurrentUserId }) => {
     setError("");
 
     try {
-      const res = await fetch("http://localhost:5000/api/auth/login", {
+      const res = await fetch(`${API_BASE_URL}/api/auth/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         // Send identifier (and email fallback) so backend matches either
-        body: JSON.stringify({ identifier: identifier.trim(), email: identifier.trim(), password }),
+        body: JSON.stringify({
+          identifier: identifier.trim(),
+          email: identifier.trim(),
+          password,
+        }),
       });
 
       const data = await res.json();
