@@ -2,7 +2,7 @@ import React, { useEffect, useState, useRef } from "react";
 import "../styles/message.css";
 import { API_BASE_URL } from "../config";
 
-const API_BASE = "http://`${API_BASE_URL}/api/...`";
+const API_BASE = API_BASE_URL;
 
 const Message = () => {
   const [followers, setFollowers] = useState([]);
