@@ -70,7 +70,7 @@ export const updateUserProfile = async (req, res) => {
     const updateFields = { firstname, lastname, username, bio };
 
     if (req.file) {
-      updateFields.avatar = `/uploads/${req.file.filename}`.replace(/\\/g, "/");
+      updateFields.avatar = req.file.path;
     }
 
     const updatedUser = await User.findByIdAndUpdate(userId, updateFields, {

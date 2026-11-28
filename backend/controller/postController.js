@@ -9,8 +9,7 @@ export const createPost = async (req, res) => {
     let mediaType = null;
 
     if (req.file) {
-      // Replace backslashes (\) with forward slashes (/) for URLs
-      mediaUrl = `/uploads/${req.file.filename}`.replace(/\\/g, "/");
+      mediaUrl = req.file.path;
       mediaType = req.file.mimetype.startsWith("video/") ? "video" : "image";
     }
 
