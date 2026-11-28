@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import '../styles/settings.css';
+import { API_BASE_URL } from "../config";
 
 const Settings = ({ currentUserId }) => {
   const [firstname, setFirstname] = useState('');
@@ -27,7 +28,7 @@ const Settings = ({ currentUserId }) => {
       }
 
       try {
-        const res = await fetch(`http://localhost:5000/api/users/profile/${userId}?viewerId=${userId}`);
+        const res = await fetch(`${API_BASE_URL}/api/users/profile/${userId}?viewerId=${userId}`);
         const data = await res.json();
 
         if (res.ok) {
@@ -72,7 +73,7 @@ const Settings = ({ currentUserId }) => {
     }
 
     try {
-      const res = await fetch(`http://localhost:5000/api/users/profile/${userId}`, {
+      const res = await fetch(`${API_BASE_URL}/api/users/profile/${userId}`, {
         method: 'PUT',
         body: formData,
       });
@@ -104,7 +105,7 @@ const Settings = ({ currentUserId }) => {
   const getAvatarSrc = () => {
     if (avatarPreview) return avatarPreview;
     if (avatar) {
-      return avatar.startsWith('http') ? avatar : `http://localhost:5000${avatar}`;
+      return avatar.startsWith('http') ? avatar : `${API_BASE_URL}${avatar}`;
     }
     return `https://ui-avatars.com/api/?name=${encodeURIComponent(
       username || 'U'

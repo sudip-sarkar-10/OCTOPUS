@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import "../styles/userprofile.css";
+import { API_BASE_URL } from "../config";
 
 const UserProfile = () => {
   const { userId } = useParams();
@@ -23,7 +24,7 @@ const UserProfile = () => {
       setError("");
       try {
         const res = await fetch(
-          `http://localhost:5000/api/users/profile/${userId}?viewerId=${currentUserId || ""}`
+          `${API_BASE_URL}/api/users/profile/${userId}?viewerId=${currentUserId || ""}`
         );
         const data = await res.json();
 
@@ -63,7 +64,7 @@ const UserProfile = () => {
     if (!currentUserId || followLoading) return;
     setFollowLoading(true);
     try {
-      const res = await fetch(`http://localhost:5000/api/users/follow/${userId}`, {
+      const res = await fetch(`${API_BASE_URL}/api/users/follow/${userId}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ currentUserId }),
@@ -83,7 +84,7 @@ const UserProfile = () => {
 
   const getMediaUrl = (url) => {
     if (!url) return "";
-    return url.startsWith("http") ? url : `http://localhost:5000${url}`;
+    return url.startsWith("http") ? url : `${API_BASE_URL}${url}`;
   };
 
   if (loading) {

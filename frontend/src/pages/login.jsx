@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { API_BASE_URL } from "../config";
 import "../styles/login.css";
+import { API_BASE_URL } from "../config";
 
 const Login = ({ setIsLoggedIn, setCurrentUserId }) => {
   const [identifier, setIdentifier] = useState("");

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../styles/topbar.css";
+import { API_BASE_URL } from "../config";
 
 const Topbar = ({ currentUserId }) => {
   const navigate = useNavigate();
@@ -10,7 +11,7 @@ const Topbar = ({ currentUserId }) => {
 
   useEffect(() => {
     if (!userId) return;
-    fetch(`http://localhost:5000/api/users/${userId}`)
+    fetch(`${API_BASE_URL}/api/users/${userId}`)
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (data) setUser(data);
@@ -22,7 +23,7 @@ const Topbar = ({ currentUserId }) => {
     if (!avatar) {
       return `https://ui-avatars.com/api/?name=${user?.username || "O"}&background=FFD400&color=0B0B0B&bold=true`;
     }
-    return avatar.startsWith("http") ? avatar : `http://localhost:5000${avatar}`;
+    return avatar.startsWith("http") ? avatar : `${API_BASE_URL}${avatar}`;
   };
 
   return (

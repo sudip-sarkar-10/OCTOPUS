@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../styles/explore.css";
+import { API_BASE_URL } from "../config";
 
 const Explore = () => {
   const navigate = useNavigate();
@@ -21,7 +22,7 @@ const Explore = () => {
       setActiveIndex(0);
       try {
         const res = await fetch(
-          `http://localhost:5000/api/posts/explore?sort=${sortBy}`
+          `${API_BASE_URL}/api/posts/explore?sort=${sortBy}`
         );
         const data = await res.json();
 
@@ -56,7 +57,7 @@ const Explore = () => {
     const incrementView = async () => {
       try {
         const res = await fetch(
-          `http://localhost:5000/api/posts/view/${currentPost._id}`,
+          `${API_BASE_URL}/api/posts/view/${currentPost._id}`,
           { method: "PUT" }
         );
         if (res.ok) {
@@ -101,8 +102,8 @@ const Explore = () => {
     const normalized = url.replace(/\\/g, "/");
     if (normalized.startsWith("http")) return normalized;
     return normalized.startsWith("/")
-      ? `http://localhost:5000${normalized}`
-      : `http://localhost:5000/${normalized}`;
+      ? `${API_BASE_URL}${normalized}`
+      : `${API_BASE_URL}/${normalized}`;
   };
 
   const handleOpenUserProfile = (e, postUser) => {

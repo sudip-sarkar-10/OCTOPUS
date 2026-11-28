@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "../styles/search.css";
+import { API_BASE_URL } from "../config";
 
 const Search = () => {
   const [query, setQuery] = useState("");
@@ -16,7 +17,7 @@ const Search = () => {
 
       try {
         const res = await fetch(
-          `http://localhost:5000/api/search/users?query=${encodeURIComponent(query)}`
+          `${API_BASE_URL}/api/search/users?query=${encodeURIComponent(query)}`
         );
 
         if (!res.ok) {
@@ -44,7 +45,7 @@ const Search = () => {
     if (user.avatar) {
       return user.avatar.startsWith("http")
         ? user.avatar
-        : `http://localhost:5000${user.avatar}`;
+        : `${API_BASE_URL}${user.avatar}`;
     }
     return `https://ui-avatars.com/api/?name=${encodeURIComponent(
       user.username || "U"

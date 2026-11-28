@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import '../styles/createpost.css';
+import { API_BASE_URL } from "../config";
 
 const Createpost = ({ currentUserId }) => {
   const [caption, setCaption] = useState('');
@@ -45,7 +46,7 @@ const Createpost = ({ currentUserId }) => {
     }
 
     try {
-      const res = await fetch('http://localhost:5000/api/posts/create', {
+      const res = await fetch('http://`${API_BASE_URL}/api/...`/api/posts/create', {
         method: 'POST',
         body: formData,
       });

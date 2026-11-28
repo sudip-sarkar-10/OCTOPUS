@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../styles/home.css';
+import { API_BASE_URL } from "../config";
 
-const API_BASE = 'http://localhost:5000';
+const API_BASE = 'http://`${API_BASE_URL}/api/...`';
 
 const Home = ({ currentUserId }) => {
   const navigate = useNavigate();
