@@ -1,5 +1,6 @@
 import User from "../model/user.js";
 import Post from "../model/post.js";
+import { uploadToCloudinary } from "../middleware/upload.js";
 
 // Fetch user profile info (Used by Topbar & Settings)
 export const getUserProfile = async (req, res) => {
@@ -70,7 +71,10 @@ export const updateUserProfile = async (req, res) => {
     const updateFields = { firstname, lastname, username, bio };
 
     if (req.file) {
-      updateFields.avatar = req.file.path;
+      updateFields.avatar = await uploadToCloudinary(
+        req.file.buffer,
+        req.file.mimetype
+      );
     }
 
     const updatedUser = await User.findByIdAndUpdate(userId, updateFields, {

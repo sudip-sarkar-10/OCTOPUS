@@ -1,5 +1,6 @@
 import Post from "../model/post.js";
 import User from "../model/user.js";
+import { uploadToCloudinary } from "../middleware/upload.js";
 
 // 1. Create a new post
 export const createPost = async (req, res) => {
@@ -9,7 +10,7 @@ export const createPost = async (req, res) => {
     let mediaType = null;
 
     if (req.file) {
-      mediaUrl = req.file.path;
+      mediaUrl = await uploadToCloudinary(req.file.buffer, req.file.mimetype);
       mediaType = req.file.mimetype.startsWith("video/") ? "video" : "image";
     }
 
