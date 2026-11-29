@@ -87,7 +87,10 @@ export const updateUserProfile = async (req, res) => {
     });
   } catch (error) {
     console.error("Update Profile Error:", error);
-    res.status(500).json({ message: "Error updating user profile" });
+    res.status(500).json({
+      message: "Error updating user profile",
+      error: error?.message || error?.error?.message || JSON.stringify(error),
+    });
   }
 };
 

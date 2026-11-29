@@ -33,7 +33,10 @@ export const createPost = async (req, res) => {
     });
   } catch (error) {
     console.error("Create Post Error:", error);
-    res.status(500).json({ message: "Failed to create post", error: error.message });
+    res.status(500).json({
+      message: "Failed to create post",
+      error: error?.message || error?.error?.message || JSON.stringify(error),
+    });
   }
 };
 
@@ -131,8 +134,6 @@ export const deletePost = async (req, res) => {
     res.status(500).json({ message: "Error deleting post" });
   }
 };
-
-
 
 // GET EXPLORE POSTS (Public only: Most Viewed first, then Latest)
 export const getExplorePosts = async (req, res) => {
