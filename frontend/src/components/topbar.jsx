@@ -29,13 +29,58 @@ const Topbar = ({ currentUserId }) => {
   return (
     <header id="topbarOuter">
       <div id="topbarInner">
-        {/* Left: Designed OCTOPUS Brand Logo */}
+        {/* Left: OCTOPUS Connection Icon + Space Grotesk Wordmark */}
         <div
           className="topbar-brand"
           onClick={() => navigate("/home")}
           title="Go to Home"
         >
-          <span className="brand-badge">O</span>
+          <span className="brand-logo-wrap" aria-hidden="true">
+            <svg
+              width="34"
+              height="34"
+              viewBox="0 0 100 100"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              className="brand-logo-svg"
+            >
+              {/* Outer Ring */}
+              <circle
+                cx="50"
+                cy="50"
+                r="43"
+                stroke="#FFD400"
+                strokeWidth="5.5"
+              />
+              {/* Swirling Tentacle Arcs */}
+              <path
+                d="M50 7C26 16 17 44 31 64C39 75 55 77 65 67"
+                stroke="#FFD400"
+                strokeWidth="5"
+                strokeLinecap="round"
+              />
+              <path
+                d="M93 50C84 26 56 17 36 31C25 39 23 55 33 65"
+                stroke="#FFD400"
+                strokeWidth="5"
+                strokeLinecap="round"
+              />
+              <path
+                d="M50 93C74 84 83 56 69 36C61 25 45 23 35 33"
+                stroke="#FFD400"
+                strokeWidth="5"
+                strokeLinecap="round"
+              />
+              <path
+                d="M7 50C16 74 44 83 64 69C75 61 77 45 67 35"
+                stroke="#FFD400"
+                strokeWidth="5"
+                strokeLinecap="round"
+              />
+              {/* Central Node */}
+              <circle cx="50" cy="50" r="10.5" fill="#FFD400" />
+            </svg>
+          </span>
           <span className="brand-name">OCTOPUS</span>
         </div>
 
