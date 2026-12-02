@@ -6,9 +6,31 @@
   --text-muted: #b3b3b3;
 }
 
+* {
+  box-sizing: border-box;
+}
+
 body {
+  margin: 0;
   background-color: var(--bg-black);
   color: var(--text-white);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
   background-size: 16px 16px;
+}
+
+h1, h2, h3 {
+  font-family: "Space Grotesk", sans-serif;
+}
+
+img, video {
+  max-width: 100%;
+  display: block;
+}
+
+/* Global safety net so uploaded profile photos never distort or overflow */
+img[alt*="avatar" i],
+img[alt*="profile" i],
+img[alt="User"] {
+  object-fit: cover;
 }
